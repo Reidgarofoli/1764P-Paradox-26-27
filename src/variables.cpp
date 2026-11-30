@@ -1,8 +1,8 @@
 #include "variables.hpp"
 
 // Motor groups - 5, 6, 7, 8, 9, 10
-pros::MotorGroup ldrive({-14, -17}, pros::v5::MotorGears::blue);
-pros::MotorGroup rdrive({15, 18}, pros::v5::MotorGears::blue);
+pros::MotorGroup ldrive({-12, -17}, pros::v5::MotorGears::blue);
+pros::MotorGroup rdrive({8, 18}, pros::v5::MotorGears::blue);
 
 // Inertial sensor
 pros::Imu imu(3);
@@ -16,7 +16,7 @@ lemlib::Drivetrain drivetrain(&ldrive, // left motor group
                               2 // horizontal drift is 2 (for now)
 );
 //Cascade
-pros::MotorGroup cascade({1, -19}, pros::v5::MotorGears::red);
+pros::MotorGroup cascade({1, -10}, pros::v5::MotorGears::red);
 
 //Intake
 pros::Motor intake(21, pros::v5::MotorGears::blue);
