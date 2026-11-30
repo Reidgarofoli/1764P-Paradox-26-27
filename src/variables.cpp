@@ -25,7 +25,7 @@ pros::Motor intake(21, pros::v5::MotorGears::blue);
 pros::Motor wrist(13, pros::v5::MotorGears::green);
 
 //scoreMech
-pros::Motor scoreMech(-12, pros::v5::MotorGears::green);
+pros::Motor scoreMech(-16, pros::v5::MotorGears::green);
 
 
 // Left tracking wheel
