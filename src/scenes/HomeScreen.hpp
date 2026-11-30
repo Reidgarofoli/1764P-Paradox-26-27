@@ -38,7 +38,7 @@ inline void drawHomeScreen(){
     pros::screen::set_pen(0xffffff);
     
     pros::screen::print(pros::text_format_e_t::E_TEXT_LARGE, 30, 200, "MATCH");
-    pros::screen::print(pros::text_format_e_t::E_TEXT_LARGE, 165, 200, "TOURNEY");
+    pros::screen::print(pros::text_format_e_t::E_TEXT_LARGE, 175, 200, "AUTONS");
     pros::screen::print(pros::text_format_e_t::E_TEXT_LARGE, 360, 200, "APPS");
 
 }

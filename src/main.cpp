@@ -384,7 +384,7 @@ void opcontrol() {
         } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
             droppingmacro = true;
             dropping = true;
-        } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) { // Spins backwards only while held
+        } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) { // Spins backwards only while held
             intaking = 8;
         } else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
             intaking = 0;
