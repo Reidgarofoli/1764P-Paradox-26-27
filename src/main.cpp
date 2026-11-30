@@ -207,8 +207,8 @@ void motorTaskFunc(){
             if (droppedHeight == -1){
                 droppedHeight = (cascade.get_position(0)+cascade.get_position(1))/2;
                 raisingHeight = droppedHeight + 1500;
-                if (raisingHeight > 5400){
-                    raisingHeight = 5400;
+                if (raisingHeight > 5500){
+                    raisingHeight = 5500;
                 }
                 cascadeTarget = raisingHeight;
                 intaking = 4;
@@ -375,8 +375,8 @@ void opcontrol() {
         if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
             intaking = 5;
             cascadeTarget = (cascade.get_position(0)+cascade.get_position(1))/2 + 300;
-            if (cascadeTarget > 5400) {
-                cascadeTarget = 5400;
+            if (cascadeTarget > 5500) {
+                cascadeTarget = 5500;
             }
             runintake = true;
         } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {

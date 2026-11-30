@@ -103,7 +103,7 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
 // Game state variables
 int currentAuton = 0; // will only be changed in buttons.cpp
 char currentTeam = 'R'; // 'R' or 'B'
-char currentSide = 'L'; // 'R' or 'L'
+char currentSide = 'S'; // 'R' or 'L'
 char colorMode = 'S';     // 'S', 'W', 'C', or 'R'
 bool holdingOpponent = false;
 
