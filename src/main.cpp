@@ -272,7 +272,7 @@ void motorTaskFunc(){
                 break;
             case 9://purge
                 cascadeTarget = 400;
-                 intake.move(127);
+                intake.move(127);
                 scoreMech.move(-127);
         }
 

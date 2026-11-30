@@ -6,6 +6,51 @@ void resetOnGoal(){
     chassis.setPose(sin(chassis.getPose().theta * M_PI/180) * 7.5, cos(chassis.getPose().theta * M_PI/180) * 7.5, chassis.getPose().theta);
 }
 
+void driveToGoal(float x, float y, int timeout){
+    lemlib::Pose target = {x, y};
+    float SlowDownRange = 8;
+    chassis.moveToPoint(x, y, timeout, {.forwards=false, .minSpeed=50}, true);
+    float distance = chassis.getPose().distance(target);
+    while (distance > SlowDownRange){
+        distance = chassis.getPose().distance(target);
+        pros::delay(25);
+    }
+    chassis.cancelAllMotions();
+    ldrive.move(-30);
+    rdrive.move(-30);
+}
+void driveToPin(float x, float y, int timeout, bool grabPin = true){
+    lemlib::Pose target = {x, y};
+    float SlowDownRange = 15;
+    float StopRange = 8;
+    intaking = 7;
+    cascadeTarget = 1000;
+    runintake = true;
+    chassis.moveToPoint(x, y, timeout, {.forwards=false, .minSpeed=50}, true);
+    float distance = chassis.getPose().distance(target);
+    while (distance > SlowDownRange){
+        distance = chassis.getPose().distance(target);
+        pros::delay(25);
+    }
+    chassis.cancelAllMotions();
+    chassis.moveToPoint(x, y, timeout, {.forwards=false, .maxSpeed=30}, true);
+    distance = chassis.getPose().distance(target);
+    while (distance > StopRange){
+        distance = chassis.getPose().distance(target);
+        pros::delay(25);
+    }
+    chassis.cancelAllMotions();
+    chassis.turnToPoint(x, y, timeout, {.forwards=false}, true);
+    pros::delay(100);
+    if (grabPin){
+        intaking = 7;
+        cascadeTarget = 0;
+        runintake = true;
+    }
+    chassis.waitUntilDone();
+    pros::delay(200);
+}
+
 void trackAngle(){
     int i = 0;
     int max = graph.size();
@@ -81,20 +126,24 @@ switch(currentAuton){
 void runAuton(){
     if (currentSide == 'L'){
         switch (currentAuton){ // LEFT SIDE AUTONS
-            case 0: // left 4
+            case 0: // left 3-1 split
                 chassis.setPose(0,0,180);
                 
+                
+                toggleState = true;
+                toggle.set_value(toggleState);
+                pros::delay(100);
+                chassis.moveToPoint(0, 11, 2000, {.forwards=false, .maxSpeed=70, .minSpeed=60, .earlyExitRange=1}, false); // back off of toggle (if it over rotates the toggle then lower max and min speed each by 5 or ten)
+                toggleState = false;
+                toggle.set_value(toggleState);
+                chassis.turnToHeading(270, 2000, {.minSpeed=20, .earlyExitRange=5}, false);
                 // stuff to make it put cascade all the way down while intaking
                 intaking = 7;
                 cascadeTarget = 0;
                 runintake = true;
-
-                toggleState = true;
-                toggle.set_value(toggleState);
-                pros::delay(100);
-                chassis.moveToPoint(0, 12, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=50}, false); // back off of toggle (if it over rotates the toggle then lower max and min speed each by 5 or ten)
-                chassis.turnToHeading(270, 2000, {}, false);
-                chassis.moveToPoint(14, 12, 2000, {.forwards=false, .maxSpeed=100}, false); // back up to alliance goal//max speed was 50
+                chassis.moveToPoint(14, 11, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=2}, false); // back up to alliance goal//max speed was 50
+                ldrive.move(-40);
+                rdrive.move(-40);
                 
                 intaking = 4; // outtake everything and drop the preload
                 pros::delay(100);
@@ -103,62 +152,56 @@ void runAuton(){
                 pros::delay(100);//works at 200
                 intaking = 0;
 
-                chassis.moveToPoint(5, 12, 2000, {}, false);//added min speed at 70 but removed it cus missed
-                chassis.turnToHeading(180, 1000, {}, false); // could add a distance reset here but it works fine rn
-                toggleState = false;
-                toggle.set_value(toggleState);
-                chassis.moveToPose(18, 30, 225, 3000, {.forwards=false, .maxSpeed=100}, false); // backs up to the first standin pin
-                
-                // stuff to grab the standing pin
-                intaking = 7; // lowering intake
-                cascadeTarget = 0; // cascade lower all the way down
-                runintake = true; // intake while lowering cascade
-                pros::delay(400);
+                resetOnGoal();
 
-                //raise lift and move away
-                intaking = 5;
-                cascadeTarget = 1500;
-                runintake = true;
-                chassis.turnToPoint(20, 14, 2000, {.forwards=false}, false);
-                chassis.moveToPoint(20, 14, 2000, {.forwards=false, .maxSpeed=100}, false);
-
-                // stuff to lower down pin
+                chassis.moveToPoint(-15, 0, 2000, {.minSpeed=20, .earlyExitRange=2}, false);
                 intaking = 7;
-                cascadeTarget = 650;
+                cascadeTarget = 1000;
                 runintake = true;
-                pros::delay(400);//works at 400
-
-                // drop pin
-                intaking = 3;
-                cascadeTarget = 800;
-                pros::delay(400);//works at 400
-
-                chassis.moveToPoint(20, 38, 2000, {.forwards=true, .maxSpeed=100}, false);
-                chassis.turnToHeading(-45, 2000, {}, false);
-                chassis.moveToPoint(39, 14, 2500, {.forwards=false, .maxSpeed=100}, false);
-
-//grab second pin
-                intaking = 7; // lowering intake
-                cascadeTarget = 0; // cascade lower all the way down
-                runintake = true; // intake while lowering cascade
-                pros::delay(400);//works at 400
-
-                intaking = 5;
-                cascadeTarget = 2400;
-                runintake = true;
-                chassis.moveToPoint(45,8, 2000, {.forwards=false, .maxSpeed=100}, false);
-                chassis.turnToHeading(90, 2000, {}, false);
-                chassis.moveToPoint(23, 14, 1200, {.forwards=false, .maxSpeed=120}, false);
-
-                  intaking = 4;
-                cascadeTarget = 1500;
-                runintake = true;
-                pros::delay(400);
-
-                // drop pin
-                intaking = 3;
+                chassis.turnToPoint(-2, 18, 1000, {.forwards=false, .minSpeed=20, .earlyExitRange=5}, false);
+                chassis.moveToPoint(-2, 18, 2000, {.forwards=false, .minSpeed=10, .earlyExitRange=1}, false);
+                chassis.turnToHeading(225, 1000, {}, true);
+                pros::delay(100);
+                intaking = 7;
                 cascadeTarget = 0;
+                chassis.waitUntilDone();
+                pros::delay(200);
+                intaking = 7;
+                cascadeTarget = 1200;
+                chassis.turnToPoint(0, 0, 1000, {.forwards=false, .minSpeed=20, .earlyExitRange=5}, false);
+                // chassis.swingToPoint(, 0, DriveSide::LEFT, 1000, {.forwards=false, .minSpeed=20, .earlyExitRange=5}, false);
+                driveToGoal(0, 0, 2000);
+
+                droppingmacro = true;
+                dropping = true;
+                pros::delay(200);
+                dropping = false;
                 pros::delay(300);
+                
+                resetOnGoal();
+
+                chassis.moveToPoint(0, 20, 2000, {.minSpeed=20, .earlyExitRange=5}, false);
+                chassis.turnToPoint(19, 1, 1000, {.forwards=false}, false);
+                driveToPin(17, 1, 2000);
+
+                intaking = 7;
+                cascadeTarget = 2450;
+                runintake = true;
+                chassis.turnToPoint(0, 0, 1000, {.forwards=false}, false);
+                driveToGoal(0, 3, 2000);
+
+                droppingmacro = true;
+                dropping = true;
+                pros::delay(200);
+                dropping = false;
+                pros::delay(300);
+                resetOnGoal();
+
+                chassis.moveToPoint(15, 5, 2000, {.minSpeed=30, .earlyExitRange=2}, false);
+                chassis.turnToHeading(315, 1000, {.minSpeed=30, .earlyExitRange=5}, false);
+                chassis.moveToPoint(0, 20, 2000, {.minSpeed=30, .earlyExitRange=2}, false);
+                chassis.moveToPoint(-20, 0, 2000, {.minSpeed=30, .earlyExitRange=2}, false);
+
 
 
                 break;
