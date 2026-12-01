@@ -8,6 +8,16 @@ extern Scene AutonScreenScene;
 extern Scene DebugScreenScene;
 extern Scene HomeScreenScene;
 
+void setTextColorByTemp(float temp){
+    if (temp <= 30){
+        pros::screen::set_pen(0x66ff00); // good temp
+    } else if (temp <= 40){
+        pros::screen::set_pen(0xffff00); // mid temp
+    } else {
+        pros::screen::set_pen(0xff0000); // hot temp
+    }
+}
+
 inline void drawTempsScreen(){
     pros::screen::set_pen(0x151570); // navy blue background
     pros::screen::fill_rect(0, 0, 480, 240);
@@ -31,39 +41,31 @@ inline void drawTempsScreen(){
 
     pros::screen::set_pen(0xffffff);
     pros::screen::set_eraser(0x151570);
-    
-    std::vector<std::string> overheatedMotorNames = {"ldrive[2]", "intake[1]"};
 
     for (int i = 0; i < ldrive.get_temperature_all().size(); i++){
-        if (ldrive.get_temperature(i) >= 50) pros::screen::set_pen(0xff0000);
-        else if (ldrive.get_temperature(i) >= 50) pros::screen::set_pen(0xff7b00);
-        else pros::screen::set_pen(0xffffff);
+        setTextColorByTemp(ldrive.get_temperature(i));
         pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 20, 80 + i*10, "ldrive[%d]: %f", i, ldrive.get_temperature(i));
     }
     
     for (int i = 0; i < rdrive.get_temperature_all().size(); i++){
-        if (rdrive.get_temperature(i) >= 50) pros::screen::set_pen(0xff0000);
-        else if (rdrive.get_temperature(i) >= 50) pros::screen::set_pen(0xff7b00);
-        else pros::screen::set_pen(0xffffff);
+        setTextColorByTemp(rdrive.get_temperature(i));
         pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 20, 110 + i*10, "rdrive[%d]: %f", i, rdrive.get_temperature(i));
     }
    
 
+    setTextColorByTemp(cascade.get_temperature(0));
     pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 20, 140 + 0*11, "winch 1: %f", cascade.get_temperature(0));
     pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 20, 140 + 1*11, "winch 2: %f", cascade.get_temperature(1));
+    setTextColorByTemp(intake.get_temperature());
+    pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 20, 150 + 2*11, "intake: %f", intake.get_temperature());
+    setTextColorByTemp(scoreMech.get_temperature());
     pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 20, 150 + 3*11, "score mech: %f", scoreMech.get_temperature());
-    // pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 20, 150 + 2*11, "arm 1: %f", arm.get_temperature(0));
-    // pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 20, 150 + 3*11, "arm 2: %f", arm.get_temperature(1));
+    setTextColorByTemp(wrist.get_temperature());
     pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 20, 150 + 4*11, "wrist: %f", wrist.get_temperature());
 
-    for (int i = 0; i < overheatedMotorNames.size(); i++){
-        pros::screen::set_pen(0xff0000);
-        pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 300, 90 + i*10, "%s", overheatedMotorNames[i].c_str());
-    }
     
     pros::screen::set_pen(0xffffff);
     pros::screen::print(pros::text_format_e_t::E_TEXT_SMALL, 20, 220, "battery: %d", 30);
-    pros::screen::print(pros::text_format_e_t::E_TEXT_MEDIUM, 300, 70, "Overheated:");
 
 
     updateScreen = true;
