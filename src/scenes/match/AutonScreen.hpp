@@ -9,11 +9,12 @@ extern Scene TempsScreenScene;
 extern Scene DebugScreenScene;
 extern Scene HomeScreenScene;
 std::vector<std::string> leftAutonNames = {
-    "40 pts 3 ally 1 neutral",
-    "1-2 split intake",
+    "3-1 split",
+    "2-2 split",
     "2-2 split intake",
     "nuetral then allaince",
-    "neu+ally no mid"
+    "neu+ally no mid",
+    "mid disrupt 1-2"
 };
 ScrollableList leftAutonList = {
     0,
@@ -38,6 +39,22 @@ ScrollableList skillsAutonList = {
     -1
 };
 inline void drawAutonScreen(){
+    if (currentSide == 'L'){
+        leftAutonList.selectedIndex = currentAuton;
+        rightAutonList.selectedIndex = -1;
+        skillsAutonList.selectedIndex = -1;
+    }
+    if (currentSide == 'R'){
+        leftAutonList.selectedIndex = -1;
+        rightAutonList.selectedIndex = currentAuton;
+        skillsAutonList.selectedIndex = -1;
+    }
+    if (currentSide == 'S'){
+        leftAutonList.selectedIndex = -1;
+        rightAutonList.selectedIndex = -1;
+        skillsAutonList.selectedIndex = currentAuton;
+    }
+
     pros::screen::set_pen(0x151570); // navy blue background
     pros::screen::fill_rect(0, 0, 480, 240);
 
