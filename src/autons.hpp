@@ -189,23 +189,31 @@ void skillsAuton(){
         
         resetOnGoal();
         
+        //STARTING MATCHLOADING
+
         // matchload 4th pin
-        chassis.moveToPoint(36, 0, 2000, {}, false);
+        chassis.moveToPoint(36, 0, 2000, {}, false); // drive to x position of matchloader
         intaking = 1;
-        chassis.turnToHeading(180, 2000, {}, false);
-        chassis.moveToPoint(38, -14, 2000, {}, false);
-        pros::delay(2000);
+        chassis.turnToHeading(180, 2000, {}, false); // turn toward matchloader
+        chassis.moveToPoint(38, -14, 2000, {}, false); // move into matchloader
+        pros::delay(2000); // wait until pin has been matchloaded
+        
+        // stuff to raise cascade to height of 3600
         intaking = 7;
         cascadeTarget = 3600;
         runintake = true;
-        chassis.moveToPoint(36, 0, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, true);
-        chassis.turnToPoint(0, 0, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(0, 0, 3000, 60);
+        
+        chassis.moveToPoint(36, 0, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, true); // back out of matchloader
+        chassis.turnToPoint(0, 0, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false); // turn toward goal
+        driveToGoal(0, 0, 5000, 60); // first two numbers (0, 0) are the position of the goal. Third number is the timeout in milliseconds. 4th number is the speed to drive at
+
+        // stuff to drop pin automatically
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
         dropping = false;
         pros::delay(400);
+        
         resetOnGoal();
 
         // matchload 5th pin
@@ -219,7 +227,7 @@ void skillsAuton(){
         runintake = true;
         chassis.moveToPoint(36, 0, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, true);
         chassis.turnToPoint(0, 0, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(0, 0, 3000, 60);
+        driveToGoal(0, 0, 5000, 60);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -238,7 +246,7 @@ void skillsAuton(){
         runintake = true;
         chassis.moveToPoint(36, 0, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, true);
         chassis.turnToPoint(0, 0, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(0, 0, 3000, 60);
+        driveToGoal(0, 0, 5000, 60);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -257,7 +265,7 @@ void skillsAuton(){
         runintake = true;
         chassis.moveToPoint(36, 0, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, true);
         chassis.turnToPoint(0, 0, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(24, 24, 3000, 60);
+        driveToGoal(24, 24, 5000, 60);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -276,7 +284,7 @@ void skillsAuton(){
         runintake = true;
         chassis.moveToPoint(36, 0, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, true);
         chassis.turnToPoint(0, 0, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(24, 24, 3000, 60);
+        driveToGoal(24, 24, 5000, 60);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -295,7 +303,7 @@ void skillsAuton(){
         runintake = true;
         chassis.moveToPoint(36, 0, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, true);
         chassis.turnToPoint(0, 0, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(24, 24, 3000, 60);
+        driveToGoal(24, 24, 5000, 60);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -314,7 +322,7 @@ void skillsAuton(){
         runintake = true;
         chassis.moveToPoint(36, 0, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, true);
         chassis.turnToPoint(0, 0, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(24, 24, 3000, 60);
+        driveToGoal(24, 24, 5000, 60);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -333,7 +341,7 @@ void skillsAuton(){
         runintake = true;
         chassis.moveToPoint(36, 0, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, true);
         chassis.turnToPoint(0, 0, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(24, 24, 3000, 60);
+        driveToGoal(24, 24, 5000, 60);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -352,7 +360,7 @@ void skillsAuton(){
         runintake = true;
         chassis.moveToPoint(36, 0, 2000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, true);
         chassis.turnToPoint(0, 0, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(24, 24, 3000, 60);
+        driveToGoal(24, 24, 5000, 60);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
