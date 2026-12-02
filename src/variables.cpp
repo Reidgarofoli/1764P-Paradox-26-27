@@ -1,5 +1,6 @@
 #include "variables.hpp"
 //dont use 11,14,15,16,19,20,9,
+//2,6 WORK 90% CONFIDENCE
 // Motor groups - 5, 6, 7, 8, 9, 10
 pros::MotorGroup ldrive({-12, -18}, pros::v5::MotorGears::blue);
 pros::MotorGroup rdrive({8, 10}, pros::v5::MotorGears::blue);
@@ -101,9 +102,9 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
 
 
 // Game state variables
-int currentAuton = 2; // will only be changed in buttons.cpp
-char currentTeam = 'R'; // 'R' or 'B'
-char currentSide = 'L'; // 'R' or 'L'
+int currentAuton = 0; // will only be changed in buttons.cpp
+char currentTeam = 'S'; // 'R' or 'B' 
+char currentSide = 'S'; // 'R' or 'L'
 char colorMode = 'S';     // 'S', 'W', 'C', or 'R'
 bool holdingOpponent = false;
 

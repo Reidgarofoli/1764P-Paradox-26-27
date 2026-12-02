@@ -9,8 +9,8 @@ extern Scene TempsScreenScene;
 extern Scene DebugScreenScene;
 extern Scene HomeScreenScene;
 std::vector<std::string> leftAutonNames = {
-    "3-1 split",
-    "2-2 split",
+    "3-1 split r",
+    "2-2 split ",
     "2-2 split intake",
     "nuetral then allaince",
     "neu+ally no mid",
@@ -23,15 +23,16 @@ ScrollableList leftAutonList = {
 std::vector<std::string> rightAutonNames = {
     "3-1 split",
     "2-2 split",
-    "1-2 split no mid"
+    "1-2 split no mid",
+    "2-2 split intake"
 };
 ScrollableList rightAutonList = {
     0,
     -1
 };
 std::vector<std::string> skillsAutonNames = {
-    "2 then mid",
-    "awp skills start",
+    "full ",
+    "test cascade heightst",
     "u better not use"
 };
 ScrollableList skillsAutonList = {
