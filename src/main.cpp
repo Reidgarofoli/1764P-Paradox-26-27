@@ -395,7 +395,68 @@ void opcontrol() {
         if (master.get_digital_new_release(pros::E_CONTROLLER_DIGITAL_R2)){
             dropping = false;
         }
+// if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+//              chassis.setPose(0,0,180);
+                
+                
+//         toggleState = true;
+//         toggle.set_value(toggleState);
+//         pros::delay(100);
+//         chassis.moveToPoint(0, 11, 2000, {.forwards=false, .maxSpeed=70, .minSpeed=60, .earlyExitRange=1}, false); // back off of toggle (if it over rotates the toggle then lower max and min speed each by 5 or ten)
+//         toggleState = false;
+//         toggle.set_value(toggleState);
+//         chassis.turnToHeading(270, 2000, {.minSpeed=20, .earlyExitRange=5}, false);
+//         // stuff to make it put cascade all the way down while intaking
+//         intaking = 7;
+//         cascadeTarget = 0;
+//         runintake = true;
+//         chassis.moveToPoint(14, 11, 2000, {.forwards=false, .minSpeed=30, .earlyExitRange=2}, false); // back up to alliance goal//max speed was 50
+//         ldrive.move(-40);
+//         rdrive.move(-40);
+        
+//         intaking = 4; // outtake everything and drop the preload
+//         pros::delay(100);
 
+//         intaking = 3; // scoring macro, lifts up wrist while outtaking
+//         pros::delay(100);//works at 200
+//         intaking = 0;
+
+//         resetOnGoal();
+
+//         chassis.moveToPoint(-15, 0, 2000, {.minSpeed=20, .earlyExitRange=2}, false);
+//         chassis.turnToPoint(2, 22, 2000, {.forwards=false, .minSpeed=20, .earlyExitRange=5}, false);
+//         driveToPin(2, 22, 2000);
+//         chassis.turnToPoint(0, 0, 1000, {.forwards=false, .minSpeed=20, .earlyExitRange=5}, false);
+//         intaking = 7;
+//         cascadeTarget = 1200;
+//         // chassis.swingToPoint(, 0, DriveSide::LEFT, 1000, {.forwards=false, .minSpeed=20, .earlyExitRange=5}, false);
+//         driveToGoal(0, 0, 3000,70, 40);
+
+//         droppingmacro = true;
+//         dropping = true;
+//         pros::delay(200);
+//         dropping = false;
+//         pros::delay(400);
+        
+//         resetOnGoal();
+
+//         chassis.moveToPoint(0, 20, 2000, {.minSpeed=20, .earlyExitRange=2}, false);
+//         chassis.turnToPoint(19, 1, 1000, {.forwards=false, .minSpeed=20, .earlyExitRange=5}, false);
+//         driveToPin(19, 1, 2000);
+//         intaking = 7;
+//         cascadeTarget = 2450;
+//         runintake = true;
+//         chassis.turnToPoint(0, 0, 1000, {.forwards=false}, false);
+//         driveToGoal(-2, 4, 2000,70,40);
+
+//         droppingmacro = true;
+//         dropping = true;
+//         pros::delay(200);
+//         dropping = false;
+//         pros::delay(400);
+        
+//         resetOnGoal();
+//         }
       
         if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
             toggleState = true;

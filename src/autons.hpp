@@ -17,14 +17,15 @@ void skipLastInches(float x, float y, float stopDistance){
 
 void driveToGoal(float x, float y, int timeout, float thefastmaxSpeed=127, float theslowmaxspeed=60){
     lemlib::Pose target = {x, y};
-    float SlowDownRange = 12;
-    float StopRange = 8;
+    float SlowDownRange = 14;
+    float StopRange = 9;
     chassis.moveToPoint(x, y, timeout, {.forwards=false, .maxSpeed=thefastmaxSpeed, .minSpeed=theslowmaxspeed, .earlyExitRange=2}, true);
     skipLastInches(x, y, SlowDownRange);
     chassis.moveToPoint(x, y, timeout, {.forwards=false, .maxSpeed=theslowmaxspeed, .earlyExitRange=2}, true);
     skipLastInches(x, y, StopRange);
     ldrive.move(-30);
     rdrive.move(-30);
+    pros::delay(100);
 }
 void driveToPin(float x, float y, int timeout, bool grabPin = true, bool vertical = true){
     lemlib::Pose target = {x, y};
@@ -154,8 +155,8 @@ void skillsAuton(){
         resetOnGoal();
 
         chassis.moveToPoint(0, 20, 2000, {.minSpeed=20, .earlyExitRange=2}, false);
-        chassis.turnToPoint(20.5, 1, 1000, {.forwards=false, .minSpeed=20, .earlyExitRange=5}, false);//was x of 19
-        driveToPin(17, 1, 2000);
+        chassis.turnToPoint(19, 1, 1000, {.forwards=false, .minSpeed=20, .earlyExitRange=5}, false);
+        driveToPin(19, 1, 2000);
         intaking = 7;
         cascadeTarget = 2450;
         runintake = true;
@@ -188,7 +189,7 @@ void skillsAuton(){
         
         chassis.moveToPoint(36, 0, 3000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, false); // back out of matchloader
         chassis.turnToPoint(0, 0, 3000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false); // turn toward goal
-        driveToGoal(0, 0, 5000, 70, 40); // first two numbers (0, 0) are the position of the goal. Third number is the timeout in milliseconds. 4th number is the speed to drive at
+        driveToGoal(1, 0, 4000, 60, 30); // first two numbers (0, 0) are the position of the goal. Third number is the timeout in milliseconds. 4th number is the speed to drive at
 
         // stuff to drop pin automatically
         droppingmacro = true;
@@ -212,7 +213,7 @@ void skillsAuton(){
         runintake = true;
         chassis.moveToPoint(36, 0, 3000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, false);
         chassis.turnToPoint(0, 0, 3000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(0, 0, 5000, 70, 40);
+        driveToGoal(1, 0, 4000, 40, 20);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -233,7 +234,7 @@ void skillsAuton(){
         runintake = true;
         chassis.moveToPoint(36, 0, 3000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, false);
         chassis.turnToPoint(0, 0, 3000, {.forwards=false, .minSpeed=30, .earlyExitRange=5}, false);
-        driveToGoal(0, 0, 3000, 40, 20);
+        driveToGoal(1, 0, 4000, 40, 20);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -248,14 +249,14 @@ void skillsAuton(){
         chassis.moveToPoint(38, -15, 3000, {}, false);
         ldrive.move(40);
         rdrive.move(40);
-        pros::delay(2000);
+        pros::delay(1500);
 
         intaking = 7;
         cascadeTarget = 0;
         runintake = true;
 
         chassis.moveToPoint(36, 0, 3000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, false);
-        driveToGoal(29, 24, 5000, 70, 40);
+        driveToGoal(29, 24, 4000, 70, 40);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -279,7 +280,7 @@ void skillsAuton(){
         cascadeTarget = 1600; //change this 
         runintake = true;
         chassis.moveToPoint(12, -24, 3000, {.forwards=false, .maxSpeed=60, .minSpeed=30, .earlyExitRange=2}, false);
-        driveToGoal(0, 0, 5000, 70, 40);
+        driveToGoal(0, 0, 4000, 70, 40);
         droppingmacro = true;
         dropping = true;
         pros::delay(200);
@@ -311,10 +312,14 @@ void skillsAuton(){
 
         chassis.moveToPoint(12, -10, 3000, {}, false);
         chassis.turnToHeading(180, 3000, {}, false);
-        chassis.moveToPoint(12, 30, 3000, {}, false);
+        chassis.moveToPoint(10, 26.5, 3000, {.forwards=false}, false);
         chassis.turnToHeading(90, 3000, {}, false);
-        chassis.moveToPoint(20, 30, 3000, {}, false);
+        chassis.moveToPoint(16, 26.5, 1500, {.minSpeed=100}, false);
+       
+        toggleState = true;
+        toggle.set_value(toggleState);
 
+        chassis.moveToPoint(-30,26.5, 3000, {.forwards=false, .maxSpeed=70, .minSpeed=60}, false);
         // // matchload 4th pin
         // chassis.moveToPoint(12, -24, 3000, {}, false);
         // intaking = 1;
