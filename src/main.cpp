@@ -267,13 +267,16 @@ void motorTaskFunc(){
                 intake.move(0);
                 break;
             case 8:
+                cascadeTarget = intakingHeight;
                 intake.move(-127);
-                scoreMech.move(0);
+                scoreMech.move(127);
+                
                 break;
             case 9://purge
-                cascadeTarget = 400;
+                cascadeTarget = intakingHeight;
                 intake.move(127);
                 scoreMech.move(-127);
+                break;
         }
 
         lastIntaking = intaking;
@@ -284,7 +287,7 @@ void motorTaskFunc(){
         cascade.move(speed);
         printf("cascade speed: %d, cascade target: %d, cascade position: %f\n", speed, cascadeTarget, (cascade.get_position(0)+cascade.get_position(1))/2);
 
-        if (intaking == 0 || intaking == 3){
+        if (intaking == 0 || intaking == 3 || intaking == 9){
             speed = wristPID.update(0 - wrist.get_position()/11); // hold wrist up
             wrist.move(speed/2);
         } else if (intaking == 1) {// intaking while holding wrist horizontal
@@ -384,7 +387,7 @@ void opcontrol() {
         } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
             droppingmacro = true;
             dropping = true;
-        } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) { // Spins backwards only while held
+        } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) { // Spins backwards only while held//
             intaking = 8;
         } else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
             intaking = 0;

@@ -23,7 +23,7 @@ ScrollableList leftAutonList = {
 std::vector<std::string> rightAutonNames = {
     "3-1 split",
     "2-2 split",
-    "1-2 split no mid"
+    "1-2 intakes"
 };
 ScrollableList rightAutonList = {
     0,
